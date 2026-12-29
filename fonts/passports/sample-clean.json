@@ -1,0 +1,5 @@
+{
+  "payload": "{\"version\":1,\"id\":\"sample-clean\",\"sample\":true,\"issuedAt\":\"2026-12-28\",\"product\":{\"title\":\"Carved picture frame\",\"hsCode\":\"4414\",\"speciesCommon\":\"Mango\",\"speciesScientific\":\"Mangifera indica\",\"harvestFrom\":\"2026-10-01\",\"harvestTo\":\"2026-11-15\"},\"netKg\":120,\"farms\":[{\"name\":\"Farm south of the city\",\"producer\":\"Grower A\",\"areaHa\":4,\"lat\":29.85,\"lon\":77.55,\"clearance\":\"clear\",\"satelliteResult\":\"clear\"}],\"maps\":{\"forest\":\"JRC GFC2020 V4\",\"loss\":\"Hansen GFC v1.13 (2001-2025)\"}}",
+  "signature": "hH4fcbxUd9lSia3cig1NE60NQsei5C0+JeioChNs2U8UW3OJ/wmVIun18/fZQIije0G/TUQXKS/MADAXtpWfBw==",
+  "keyId": "ace45b9b"
+}

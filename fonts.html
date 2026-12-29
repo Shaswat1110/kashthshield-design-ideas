@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><link rel="icon" href="fonts/icon.svg" /><meta name="robots" content="noindex" /><title>KashthShield font ideas</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400..800&family=Eczar:wght@400..800&family=Figtree:wght@400..700&family=Hind:wght@400;500;600;700&family=Commissioner:wght@400;600&family=Crimson+Pro:wght@700&family=Khand:wght@500;600;700&family=Mukta:wght@400;500;600;700&family=Rozha+One&family=Young+Serif&display=swap" rel="stylesheet" />
+<style>
+* { box-sizing: border-box; } body { margin: 0; font: 16px/1.45 "Segoe UI", sans-serif; background: #e4eae4; color: #18221c; } h1, h2, p { margin: 0; }
+main { max-width: 1480px; margin: 0 auto; padding: 26px 22px 40px; display: grid; gap: 20px; } main > div > h1 { font-size: 1.7rem; }
+.picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 16px; }
+.pick { display: grid; gap: 12px; align-content: start; padding: 22px; border: 0; border-radius: 22px; text-align: left; color: #fff; background: linear-gradient(120deg, #1b2a22, #163828 38%, #265934 90%); cursor: pointer; outline: 4px solid transparent; outline-offset: 3px; transition: transform .25s cubic-bezier(.16,1,.3,1), outline-color .2s; }
+.pick:hover { transform: translateY(-3px); } .pick[aria-pressed=true] { outline-color: #dfa349; } .pick .t { font-size: 2.3rem; line-height: 1.05; } .pick .b { font-size: 1.05rem; color: #e6efe6; } .pick .m { font: 600 .92rem "Segoe UI"; color: #fbe2b0; } .pick .n { display: flex; gap: 22px; font-size: 1.6rem; }
+.bar { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px; border-radius: 16px; background: #0e2419; } .bar button, .bar a { font: 600 15px "Segoe UI"; min-height: 40px; padding: 8px 14px; border: 0; border-radius: 10px; background: none; color: #dce8dc; cursor: pointer; text-decoration: none; } .bar button[aria-pressed=true] { background: #f0c274; color: #18221c; } .bar button:not([aria-pressed=true]):hover, .bar a { background: #ffffff1f; } .bar a { margin-left: auto; }
+:focus-visible { outline: 3px solid #1d4f91; } .frame { justify-self: center; width: 100%; height: 780px; border-radius: 18px; overflow: hidden; box-shadow: 0 24px 60px -30px #000a; } .frame.phone { width: 390px; } iframe { width: 100%; height: 100%; border: 0; display: block; }
+</style></head><body><main>
+<div><h1>Pick the fonts for KashthShield</h1><p>Click a card to see the whole app in those fonts below. <a href="./">Back to the design ideas</a></p></div><div class="picks" id="picks"></div>
+<div class="bar" id="bar"></div><div class="frame" id="frame"></div></main><script>
+const F = [["1", "Eczar", "Mukta", 700, "Sharp, carved letters. Both made for Hindi and English together."], ["2", "Young Serif", "Figtree", 400, "Heavy and round, like old wooden letter blocks."], ["3", "Bricolage Grotesque", "Bricolage Grotesque", 700, "No serifs. Modern, with a little character."], ["4", "Khand", "Hind", 600, "Narrow and strong, like the marks on a shipping crate."], ["5", "Rozha One", "Hind", 400, "Bold and grand, like a painted Indian sign."], ["", "Crimson Pro", "Commissioner", 700, "What the site uses now."]];
+const S = { Home: "", "A farm": "#demo=2", Shipment: "#demo=5", Wood: "#demo=6", Passport: "p" }; let f = "1", s = "Home", phone = false;
+function draw() {
+  picks.innerHTML = F.map(([id, t, b, w, why]) => `<button class="pick" aria-pressed="${f === id}" data-id="${id}"><span class="m">${id || "Now"}. ${t === b ? t : t + " + " + b}</span><span class="t" style="font-family:'${t}';font-weight:${w}">See where your wood really came from</span><span class="b" style="font-family:'${b}'">Check if the source is authentic: from the farm, through the workshop, to your buyer.</span><span class="n" style="font-family:'${t}';font-weight:${w}"><span>4.0 ha</span><span>130 kg</span><span>Blocked</span></span><span class="m">${why}</span></button>`).join("");
+  picks.querySelectorAll("button").forEach((x) => x.onclick = () => { f = x.dataset.id; draw(); bar.scrollIntoView({ behavior: "smooth" }); });
+  bar.innerHTML = Object.keys(S).map((k) => `<button aria-pressed="${k === s}">${k}</button>`).join("") + `<button aria-pressed="${phone}">Phone size</button><a target="_blank">Open full screen</a>`;
+  bar.querySelectorAll("button").forEach((x) => x.onclick = () => { if (x.textContent === "Phone size") phone = !phone; else s = x.textContent; draw(); });
+  const q = f ? "?font=" + f : "", url = S[s] === "p" ? "fonts/p/sample-reviewed/" + q : "fonts/" + q + S[s]; bar.querySelector("a").href = url;
+  const i = document.createElement("iframe"); i.src = url; i.title = "App preview"; frame.replaceChildren(i); frame.className = "frame" + (phone ? " phone" : "");
+}
+const [picks, bar, frame] = ["picks", "bar", "frame"].map((x) => document.getElementById(x)); draw();
+</script></body></html>

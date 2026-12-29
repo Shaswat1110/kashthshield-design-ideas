@@ -1,0 +1,5 @@
+{
+  "payload": "{\"version\":1,\"id\":\"sample-reviewed\",\"sample\":true,\"issuedAt\":\"2026-12-28\",\"product\":{\"title\":\"Carved picture frame\",\"hsCode\":\"4414\",\"speciesCommon\":\"Mango\",\"speciesScientific\":\"Mangifera indica\",\"harvestFrom\":\"2026-10-01\",\"harvestTo\":\"2026-11-15\"},\"netKg\":180,\"farms\":[{\"name\":\"Farm south of the city\",\"producer\":\"Grower A\",\"areaHa\":4,\"lat\":29.85,\"lon\":77.55,\"clearance\":\"clear\",\"satelliteResult\":\"clear\"},{\"name\":\"Orchard near Behat\",\"producer\":\"Grower B\",\"areaHa\":4,\"lat\":30.2117,\"lon\":77.6313,\"clearance\":\"reviewed\",\"satelliteResult\":\"review\",\"reviewReason\":\"Fruit orchard. Its tree rows are already visible in pictures from 2018 and 2019.\"}],\"maps\":{\"forest\":\"JRC GFC2020 V4\",\"loss\":\"Hansen GFC v1.13 (2001-2025)\"}}",
+  "signature": "QOwOYtvJu8i4Bj/fgBDxrqe8+02O2q1D9jwsYfHfr42psZDEMkO2hQxx1Q4CDk8Q/qitGHOm7SS8YyCjoOAoDA==",
+  "keyId": "ace45b9b"
+}
