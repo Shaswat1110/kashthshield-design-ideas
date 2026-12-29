@@ -9,6 +9,11 @@ main { max-width: 1480px; margin: 0 auto; padding: 26px 22px 40px; display: grid
 .pick:hover { transform: translateY(-3px); } .pick[aria-pressed=true] { outline-color: #dfa349; } .pick .t { font-size: 2.3rem; line-height: 1.05; } .pick .b { font-size: 1.05rem; color: #e6efe6; } .pick .m { font: 600 .92rem "Segoe UI"; color: #fbe2b0; } .pick .n { display: flex; gap: 22px; font-size: 1.6rem; }
 .bar { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px; border-radius: 16px; background: #0e2419; } .bar button, .bar a { font: 600 15px "Segoe UI"; min-height: 40px; padding: 8px 14px; border: 0; border-radius: 10px; background: none; color: #dce8dc; cursor: pointer; text-decoration: none; } .bar button[aria-pressed=true] { background: #f0c274; color: #18221c; } .bar button:not([aria-pressed=true]):hover, .bar a { background: #ffffff1f; } .bar a { margin-left: auto; }
 :focus-visible { outline: 3px solid #1d4f91; } .frame { justify-self: center; width: 100%; height: 780px; border-radius: 18px; overflow: hidden; box-shadow: 0 24px 60px -30px #000a; } .frame.phone { width: 390px; } iframe { width: 100%; height: 100%; border: 0; display: block; }
+@media (max-width: 760px) {
+  main { grid-template-columns: minmax(0, 1fr); padding: 20px 14px 28px; gap: 16px; } .pick { padding: 16px; gap: 9px; } .pick .t { font-size: 1.75rem; } .pick .b { font-size: 1rem; } .pick .n { font-size: 1.3rem; } main p a { display: inline-block; padding: 10px 0; }
+  .bar { flex-wrap: nowrap; overflow-x: auto; } .bar button { flex: none; min-height: 44px; } .bar button:last-of-type { display: none; } .bar a { order: -1; flex: none; margin: 0; min-height: 44px; padding: 11px 14px; background: #fff; color: #18221c; }
+  .frame, .frame.phone { width: 100%; height: 74dvh; }
+}
 </style></head><body><main>
 <div><h1>Pick the fonts for KashthShield</h1><p>Click a card to see the whole app in those fonts below. <a href="./">Back to the design ideas</a></p></div><div class="picks" id="picks"></div>
 <div class="bar" id="bar"></div><div class="frame" id="frame"></div></main><script>

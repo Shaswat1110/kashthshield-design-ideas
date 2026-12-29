@@ -13,6 +13,13 @@ main { max-width: 1480px; margin: 0 auto; padding: 26px 22px 40px; display: grid
 .frame { justify-self: center; width: 100%; height: 780px; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 24px 60px -30px #000a; } .frame.phone { width: 390px; height: 800px; border-radius: 30px; border: 8px solid #1d2126; } iframe { width: 100%; height: 100%; border: 0; display: block; }
 @media (max-width: 760px) { .picks { grid-template-columns: minmax(0, 1fr); } .bar { position: static; } .bar a { margin: 0; } } @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 .links { display: flex; flex-wrap: wrap; gap: 6px 22px; padding-top: 6px; } .links a { color: #1d4f91; font-weight: 600; padding: 6px 0; }
+@media (max-width: 760px) {
+  main { grid-template-columns: minmax(0, 1fr); padding: 20px 14px 28px; gap: 16px; } .picks { gap: 10px; }
+  .picks button { grid-template-columns: 112px minmax(0, 1fr); gap: 4px 12px; align-items: start; padding: 10px; font-size: 14.5px; line-height: 1.35; } .picks button > span { padding: 0; } .picks img { grid-row: 1 / 3; aspect-ratio: 1; object-fit: cover; object-position: 0 0; } .picks i { width: 30px; height: 12px; }
+  .bar { padding: 8px; gap: 6px; } .bar div { min-width: 0; } .bar #screen { flex-wrap: nowrap; overflow-x: auto; width: 100%; } .bar button { min-height: 44px; padding: 8px 13px; white-space: nowrap; } .bar #size { display: none; }
+  .bar a { width: 100%; min-height: 46px; padding: 12px; text-align: center; background: #fff; color: #1d2126; }
+  .frame, .frame.phone { width: 100%; height: 74dvh; border: 0; border-radius: 16px; } .links a { padding: 10px 0; }
+}
 </style></head>
 <body><main>
 <div><h1>Pick a design for KashthShield</h1><p>Each one below is the real app and works. Click the buttons, change tabs, draw a farm. You can also mix them, for example "A with the buttons from C".</p><p class="links"><a href="fonts.html">See the font ideas</a><a href="https://shaswat1110.github.io/kashthshield/">See the live site (built from design B)</a></p></div>
